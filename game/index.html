@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII Roguelike</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1117; color: #e8e4d8; }
+  body { font-family: "DejaVu Sans Mono", "Courier New", monospace; }
+  #app { width: 1280px; height: 800px; margin: 0 auto; display: flex; flex-direction: column; box-sizing: border-box; padding: 10px 14px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #2b3547; padding-bottom: 6px; margin-bottom: 8px; }
+  header h1 { font-size: 22px; margin: 0; color: #ffd75e; letter-spacing: 2px; }
+  header .sub { font-size: 13px; color: #8b93a3; }
+  #middle { display: flex; gap: 12px; flex: 1; min-height: 0; }
+  #map-wrap { flex: 0 0 700px; background: #10151d; border: 1px solid #2b3547; padding: 6px 8px; box-sizing: border-box; }
+  #map { font-size: 19px; line-height: 1.18; letter-spacing: 1px; }
+  .map-row { white-space: pre; height: 22.4px; }
+  .cell { display: inline-block; width: 10.6px; text-align: center; }
+  #hud { flex: 1; background: #161c26; border: 1px solid #2b3547; padding: 10px 12px; box-sizing: border-box; overflow: hidden; }
+  .hud-row { display: flex; gap: 8px; margin-bottom: 7px; font-size: 14px; line-height: 1.35; }
+  .hud-label { flex: 0 0 62px; color: #ffd75e; font-weight: 700; font-size: 12px; padding-top: 2px; }
+  .hud-value { color: #e8e4d8; }
+  .hud-goal { margin-top: 10px; padding-top: 8px; border-top: 1px solid #2b3547; font-size: 13px; color: #7ec850; line-height: 1.4; }
+  #bottom { display: flex; gap: 12px; margin-top: 8px; }
+  #log { flex: 1; background: #10151d; border: 1px solid #2b3547; min-height: 104px; padding: 8px 10px; box-sizing: border-box; font-size: 14px; line-height: 1.45; }
+  .log-line { color: #c9d1de; }
+  #panel { flex: 0 0 420px; background: #161c26; border: 1px solid #2b3547; min-height: 104px; padding: 8px 12px; box-sizing: border-box; font-size: 14px; line-height: 1.45; }
+  .panel-title { color: #ffd75e; font-weight: 700; font-size: 16px; margin-bottom: 4px; letter-spacing: 1px; }
+  .panel-text { color: #e8e4d8; margin-bottom: 4px; }
+  .panel-option { display: grid; grid-template-columns: 20px 108px 1fr; gap: 8px; margin: 3px 0; }
+  .opt-key { color: #ffd75e; font-weight: 700; }
+  .opt-label { color: #e8e4d8; font-weight: 700; }
+  .opt-detail { color: #8b93a3; }
+  .panel-credit { margin-top: 6px; font-size: 12px; color: #8b93a3; }
+  #end { display: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS</h1>
+    <span class="sub">an ASCII roguelike &middot; nine regions &middot; one quest &middot; keyboard turns</span>
+  </header>
+  <div id="middle">
+    <div id="map-wrap"><div id="map" aria-label="Mountain pass map"></div></div>
+    <div id="hud" aria-label="Adventurer panel"></div>
+  </div>
+  <div id="bottom">
+    <div id="log" aria-label="Trail log"></div>
+    <div id="panel" aria-label="Choices and help"></div>
+  </div>
+  <div id="end"></div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
